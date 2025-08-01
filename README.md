@@ -747,13 +747,6 @@ The Nginx configuration includes:
    - Implement network security
    - Regular security updates
 
-## 🐛 Troubleshooting
-
-### Common Issues
-
-#### Database Connection Issues
-
-**Problem**: Application can't connect to database
 
 ```bash
 # Check if PostgreSQL is running
@@ -768,108 +761,6 @@ docker exec -it hospital_postgres psql -U postgres -d hospital_middleware
 
 **Solution**: Ensure PostgreSQL container is running and accessible
 
-#### API Not Responding
-
-**Problem**: API endpoints return 502 Bad Gateway
-
-```bash
-# Check API container status
-docker-compose ps api
-
-# Check API logs
-docker-compose logs api
-
-# Test API directly
-curl http://localhost:8080/staff/create
-```
-
-**Solution**: Check API logs for errors and restart if needed
-
-#### CORS Issues
-
-**Problem**: Frontend can't access API due to CORS
-
-```bash
-# Check Nginx configuration
-docker-compose logs nginx
-
-# Test with curl
-curl -H "Origin: http://localhost:3000" \
-  -H "Access-Control-Request-Method: POST" \
-  -H "Access-Control-Request-Headers: Content-Type" \
-  -X OPTIONS http://localhost/staff/create
-```
-
-**Solution**: Verify Nginx CORS configuration
-
-### Debugging
-
-#### Enable Debug Logging
-
-```bash
-# Set Gin to debug mode
-export GIN_MODE=debug
-
-# Restart API container
-docker-compose restart api
-```
-
-#### Database Debugging
-
-```bash
-# Connect to database
-docker exec -it hospital_postgres psql -U postgres -d hospital_middleware
-
-# Check tables
-\dt
-
-# Check sample data
-SELECT * FROM staff LIMIT 5;
-SELECT * FROM patient LIMIT 5;
-```
-
-#### API Testing
-
-```bash
-# Test staff creation
-curl -X POST http://localhost/staff/create \
-  -H "Content-Type: application/json" \
-  -d '{"username":"test","password":"test","hospital":"Test Hospital"}'
-
-# Test patient search
-curl -X GET "http://localhost/patient/search?national_id=1234567890123" \
-  -H "Hospital: General Hospital"
-```
-
-### Performance Issues
-
-#### Database Performance
-
-```sql
--- Check slow queries
-SELECT query, calls, total_time, mean_time
-FROM pg_stat_statements
-ORDER BY mean_time DESC;
-
--- Check table sizes
-SELECT schemaname, tablename, attname, n_distinct, correlation
-FROM pg_stats
-WHERE tablename = 'patient';
-```
-
-#### API Performance
-
-```bash
-# Monitor API response times
-curl -w "@curl-format.txt" -o /dev/null -s "http://localhost/patient/search"
-
-# Check container resource usage
-docker stats hospital_api
-```
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🤝 Contributing
 
@@ -879,13 +770,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📞 Support
-
-For support and questions:
-
-- Create an issue in the repository
-- Contact the development team
-- Check the troubleshooting section above
 
 ---
 
